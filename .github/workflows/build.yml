@@ -1,0 +1,38 @@
+name: Build PanelAddictive IPA
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile iOS Binary
+        run: |
+          mkdir -p build/Payload/PanelAddictive.app
+          SDK_PATH=$(xcrun --sdk iphoneos --show-sdk-path)
+          clang -arch arm64 -isysroot "$SDK_PATH" -miphoneos-version-min=14.0 \
+            -framework UIKit -framework Foundation \
+            ios/Sources/main.m -o build/Payload/PanelAddictive.app/PanelAddictive
+          cp ios/Info.plist build/Payload/PanelAddictive.app/Info.plist
+
+      - name: Copy files from folder 1 into .app
+        run: |
+          if [ -d "folder_1" ]; then
+            cp -rf folder_1/. build/Payload/PanelAddictive.app/
+          fi
+
+      - name: Package IPA
+        run: |
+          cd build
+          zip -r ../PanelAddictive.ipa Payload
+
+      - name: Upload IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PanelAddictive-IPA
+          path: PanelAddictive.ipa

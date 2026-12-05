@@ -1,0 +1,2 @@
+folder_1/Frameworks/UnityFramework.framework/UnityFramework filter=lfs diff=lfs merge=lfs -text
+folder_1/Data/Managed/Metadata/global-metadata.dat filter=lfs diff=lfs merge=lfs -text
