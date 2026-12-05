@@ -2,7 +2,7 @@
 #import <dlfcn.h>
 
 // ĐỔI LINK NÀY THÀNH USER/REPO CỦA BẠN
-static NSString *const kKeyJsonURL = @"https://raw.githubusercontent.com/YOUR_GITHUB_USER/YOUR_REPO/main/web/keyadd.json";
+static NSString *const kKeyJsonURL = @"https://raw.githubusercontent.com/YOUR_GITHUB_USER/YOUR_REPO/main/keyadd.json";
 
 @interface MainPanelViewController : UIViewController
 @property (nonatomic, strong) UILabel *statusLabel;
